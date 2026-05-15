@@ -5,9 +5,9 @@ const User = require("../models/User");
 // Generates a signed JWT token for a user
 const generateToken = (userId) => {
   return jwt.sign(
-    { id: userId }, // payload — what's inside the token
-    process.env.JWT_SECRET, // secret key to sign with
-    { expiresIn: process.env.JWT_EXPIRES_IN }, // token expiry e.g. 24h
+    { id: userId }, 
+    process.env.JWT_SECRET,
+    { expiresIn: process.env.JWT_EXPIRES_IN },
   );
 };
 
@@ -21,14 +21,13 @@ const signup = async ({ name, email, password }) => {
     throw error;
   }
 
-  // Hash the password — never store plain text
-  // 10 = salt rounds (how strong the hash is)
+  // Hash the password 
   const hashedPassword = await bcrypt.hash(password, 10);
 
   // Create and save the user
   const user = await User.create({ name, email, password: hashedPassword });
 
-  // Return token + basic user info (never return password)
+  // Return token + basic user info 
   return {
     token: generateToken(user._id),
     user: { id: user._id, name: user.name, email: user.email },

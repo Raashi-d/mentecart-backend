@@ -6,13 +6,13 @@ const userSchema = new mongoose.Schema(
     name: {
       type: String,
       required: true,
-      trim: true, // removes extra spaces
+      trim: true, 
     },
     email: {
       type: String,
       required: true,
-      unique: true, // no two users with same email
-      lowercase: true, // always store as lowercase
+      unique: true,
+      lowercase: true,
       trim: true,
     },
     password: {
@@ -22,12 +22,12 @@ const userSchema = new mongoose.Schema(
     },
     role: {
       type: String,
-      enum: ["user", "admin"], // only these two values allowed
+      enum: ["user", "admin"],
       default: "user",
     },
   },
   {
-    timestamps: true, // auto adds createdAt and updatedAt fields
+    timestamps: true,
   },
 );
 

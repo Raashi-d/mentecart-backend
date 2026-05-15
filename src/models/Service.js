@@ -1,13 +1,13 @@
 const mongoose = require("mongoose");
 
-// A single time slot for a service (e.g. 9:00 AM on 2026-05-20)
+// A single time slot for a service 
 const slotSchema = new mongoose.Schema({
   date: {
-    type: String, // stored as "YYYY-MM-DD" e.g. "2026-05-20"
+    type: String, // stored as "YYYY-MM-DD" 
     required: true,
   },
   time: {
-    type: String, // stored as "HH:MM" e.g. "09:00"
+    type: String, // stored as "HH:MM"
     required: true,
   },
   capacity: {
@@ -17,7 +17,7 @@ const slotSchema = new mongoose.Schema({
   },
   bookedCount: {
     type: Number,
-    default: 0, // starts at 0, increases when someone books
+    default: 0,
   },
 });
 
@@ -38,7 +38,7 @@ const serviceSchema = new mongoose.Schema(
       min: 0,
     },
     duration: {
-      type: Number, // duration in minutes e.g. 60
+      type: Number, 
       required: true,
     },
     category: {
@@ -51,10 +51,10 @@ const serviceSchema = new mongoose.Schema(
       type: String, // image URL
       default: "",
     },
-    slots: [slotSchema], // array of available time slots
+    slots: [slotSchema],
     isActive: {
       type: Boolean,
-      default: true, // can be deactivated by admin
+      default: true,
     },
   },
   {

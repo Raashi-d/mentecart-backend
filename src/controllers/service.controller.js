@@ -10,7 +10,7 @@ const getServices = async (req, res) => {
     const filter = { isActive: true };
 
     if (category) {
-      filter.category = category; // exact match on category
+      filter.category = category;
     }
 
     if (search) {
@@ -23,9 +23,9 @@ const getServices = async (req, res) => {
     const limitNum = parseInt(limit);
     const skip = (pageNum - 1) * limitNum; // how many to skip for pagination
 
-    // Fetch services — exclude slot details from list view (saves data)
+    // Fetch services — exclude slot details from list view
     const services = await Service.find(filter)
-      .select("-slots") // don't send slots in list, only in detail
+      .select("-slots")
       .skip(skip)
       .limit(limitNum)
       .sort({ createdAt: -1 }); // newest first
@@ -45,7 +45,6 @@ const getServices = async (req, res) => {
 };
 
 // GET /services/:id
-// Returns full service detail INCLUDING slots
 const getServiceById = async (req, res) => {
   try {
     const service = await Service.findById(req.params.id);
@@ -64,8 +63,8 @@ const getServiceById = async (req, res) => {
     );
 
     res.status(200).json({
-      ...service.toObject(), // spread all service fields
-      slots: availableSlots, // replace with filtered slots
+      ...service.toObject(), 
+      slots: availableSlots, 
     });
   } catch (err) {
     res.status(500).json({ message: err.message });

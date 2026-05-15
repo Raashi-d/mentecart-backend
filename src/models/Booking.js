@@ -45,7 +45,7 @@ const bookingSchema = new mongoose.Schema(
       {
         status: String,
         changedAt: { type: Date, default: Date.now },
-        note: String, // optional reason e.g. "cancelled by user"
+        note: String, 
       },
     ],
 

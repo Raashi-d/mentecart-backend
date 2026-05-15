@@ -54,15 +54,9 @@ const checkout = async (userId) => {
 
   // Process each cart item one by one
   for (const item of cart.items) {
-    // ATOMIC capacity check + decrement
-    // This is the key part that prevents overbooking
-    // findOneAndUpdate with a filter on remaining capacity
-    // If two users try to book the same slot at the same time,
-    // only one will succeed because of the capacity filter
     const updatedService = await Service.findOneAndUpdate(
       {
         _id: item.service,
-        // This filter ensures we only update if capacity is still available
         "slots.date": item.slotDate,
         "slots.time": item.slotTime,
         $expr: {
@@ -130,7 +124,6 @@ const checkout = async (userId) => {
     );
 
     // If updatedService is null, the atomic update failed
-    // meaning the slot was full (race condition caught!)
     if (!updatedService) {
       const error = new Error(
         `Sorry, the slot ${item.slotDate} at ${item.slotTime} for "${item.serviceTitle}" just got fully booked`,
